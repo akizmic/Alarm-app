@@ -13,6 +13,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.text.SimpleDateFormat;
 import java.io.IOException;
+import com.aaronliu.alarmapp.ui.PuzzleScreen;
 
 public class HomeScreen extends Form {
 
@@ -68,24 +69,29 @@ public class HomeScreen extends Form {
             updateCurrentTime();
             updateSelectedAlarmTime();
 
-                if (alarmManager.checkAlarm()) {
+            if (alarmManager.checkAlarm()) {
 
-                toggleAlarmButton.setText("Stop Alarm");
                 statusLabel.setText("Alarm is ringing!");
 
                 try {
-                    alarmSound.start();
+                alarmSound.start();
                 } catch (IOException e) {
                     statusLabel.setText("Could not play alarm sound");
                     e.printStackTrace();
                 }
 
-                Dialog.show(
-                        "Alarm!",
-                        "Time to wake up!",
-                        "OK",
-                        null
-                );
+                PuzzleScreen puzzleScreen = new PuzzleScreen(() -> {
+                    alarmSound.stop();
+
+                    alarmActive = false;
+
+                    toggleAlarmButton.setText("Activate Alarm");
+                    statusLabel.setText("Alarm stopped!");
+
+                    HomeScreen.this.show();
+                });
+
+                puzzleScreen.show();
             }
         }).schedule(1000, true, this);
     }
