@@ -1,7 +1,6 @@
 
 package com.aaronliu.alarmapp.ui;
-
-import com.codename1.ui.Dialog;
+import com.aaronliu.alarmapp.alarm.AlarmSound;
 import com.codename1.ui.Button;
 import com.codename1.ui.Dialog;
 import com.codename1.ui.Form;
@@ -13,6 +12,7 @@ import com.aaronliu.alarmapp.alarm.AlarmManager;
 import java.util.Calendar;
 import java.util.Date;
 import java.text.SimpleDateFormat;
+import java.io.IOException;
 
 public class HomeScreen extends Form {
 
@@ -20,6 +20,7 @@ public class HomeScreen extends Form {
     private Label selectedAlarmLabel;
     private Label statusLabel;
     private AlarmManager alarmManager;
+    private AlarmSound alarmSound;
 
     private TimeSpinner3D alarmTimePicker;
     private Button toggleAlarmButton;
@@ -33,6 +34,7 @@ public class HomeScreen extends Form {
         selectedAlarmLabel = new Label();
         statusLabel = new Label("Alarm is currently off");
         alarmManager = new AlarmManager();
+        alarmSound = new AlarmSound();
 
         // Create a scrolling time picker with one-minute increments.
         alarmTimePicker = new TimeSpinner3D(1);
@@ -66,18 +68,24 @@ public class HomeScreen extends Form {
             updateCurrentTime();
             updateSelectedAlarmTime();
 
-            if (alarmManager.checkAlarm()) {
-                alarmActive = false;
+                if (alarmManager.checkAlarm()) {
 
-                toggleAlarmButton.setText("Activate Alarm");
-                statusLabel.setText("Alarm triggered!");
+                toggleAlarmButton.setText("Stop Alarm");
+                statusLabel.setText("Alarm is ringing!");
 
-            Dialog.show(
-                "Alarm!",
-                "Time to wake up!",
-                "OK",
-                null
-            );
+                try {
+                    alarmSound.start();
+                } catch (IOException e) {
+                    statusLabel.setText("Could not play alarm sound");
+                    e.printStackTrace();
+                }
+
+                Dialog.show(
+                        "Alarm!",
+                        "Time to wake up!",
+                        "OK",
+                        null
+                );
             }
         }).schedule(1000, true, this);
     }
@@ -121,11 +129,12 @@ public class HomeScreen extends Form {
 
     private void toggleAlarm() {
         if (alarmActive) {
-             alarmManager.disableAlarm();
+            alarmManager.disableAlarm();
+            alarmSound.stop();
 
             alarmActive = false;
             toggleAlarmButton.setText("Activate Alarm");
-         statusLabel.setText("Alarm is currently off");
+            statusLabel.setText("Alarm is currently off");
 
         } else {
             int selectedTime =
