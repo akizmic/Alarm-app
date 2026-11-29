@@ -5,13 +5,10 @@ import java.util.Calendar;
 
 public class AlarmManager {
 
-    private int alarmHour;
-    private int alarmMinute;
+    private long  alarmTime;
 
     private boolean alarmEnabled = false;
 
-    private int lastTriggeredDay = -1;
-    private int lastTriggeredYear = -1;
 
     public void setAlarm(int hour, int minute) {
         if (hour < 0 || hour > 23 ||
@@ -20,8 +17,18 @@ public class AlarmManager {
                     "Invalid alarm time");
         }
 
-        alarmHour = hour;
-        alarmMinute = minute;
+        Calendar now = Calendar.getInstance();
+        Calendar selected = Calendar.getInstance();
+
+        selected.set(Calendar.HOUR_OF_DAY, hour);
+        selected.set(Calendar.MINUTE, minute);
+        selected.set(Calendar.SECOND, 0);
+        selected.set(Calendar.MILLISECOND, 0);
+        if(!selected.after(now)) {
+            selected.add(Calendar.DAY_OF_YEAR, 1);
+
+        }
+        alarmTime = selected.getTimeInMillis();
         alarmEnabled = true;
     }
 
@@ -38,21 +45,10 @@ public class AlarmManager {
             return false;
         }
 
-        Calendar now = Calendar.getInstance();
+        long currentTime = System.currentTimeMillis();
 
-        int currentHour = now.get(Calendar.HOUR_OF_DAY);
-        int currentMinute = now.get(Calendar.MINUTE);
 
-        int currentDay = now.get(Calendar.DAY_OF_YEAR);
-        int currentYear = now.get(Calendar.YEAR);
-
-        if (currentHour == alarmHour &&
-                currentMinute == alarmMinute &&
-                (currentDay != lastTriggeredDay ||
-                currentYear != lastTriggeredYear)) {
-
-            lastTriggeredDay = currentDay;
-            lastTriggeredYear = currentYear;
+        if (currentTime >= alarmTime) {
 
             alarmEnabled = false;
 
