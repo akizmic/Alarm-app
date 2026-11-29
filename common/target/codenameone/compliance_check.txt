@@ -1,0 +1,3 @@
+Completed compliance check on alarmapp-common-1.0-SNAPSHOT
+Rewritten class files to Java 17 major version: 0
+Rewritten JDK API callsites: 0 across 0 class(es)

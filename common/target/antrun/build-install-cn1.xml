@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="install-cn1">
+  <target name="install-cn1">
+    <available file="/Users/aaronliu/.codenameone/guibuilder.jar" property="codenameone.present" />
+    <mkdir dir="/Users/aaronliu/.codenameone" />
+    <mkdir dir="/Users/aaronliu/Downloads/alarmapp/common/target/codenameone/tmpProject" />
+    <get usetimestamp="true" ignoreerrors="true" src="https://www.codenameone.com/files/updates/UpdateCodenameOne.jar" dest="/Users/aaronliu/UpdateCodenameOne.jar" />
+    <get usetimestamp="true" ignoreerrors="true" src="https://github.com/codenameone/CodenameOne/raw/refs/heads/master/maven/UpdateCodenameOne.jar" dest="/Users/aaronliu/UpdateCodenameOne.jar" />
+    <available file="/Users/aaronliu/UpdateCodenameOne.jar" property="cn1.updater.present" />
+    <fail unless="cn1.updater.present" message="Could not download UpdateCodenameOne.jar from codenameone.com or GitHub" />
+    <java fork="true" jar="/Users/aaronliu/UpdateCodenameOne.jar">
+      <arg value="/Users/aaronliu/Downloads/alarmapp/common/target/codenameone/tmpProject" />
+      <arg value="force" />
+    </java>
+  </target>
+</project>
