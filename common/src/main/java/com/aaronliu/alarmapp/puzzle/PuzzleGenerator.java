@@ -11,8 +11,8 @@ public class PuzzleGenerator {
     private int answer;
 
     public void generatePuzzle() {
-        int firstNumber = random.nextInt(20) + 1;
-        int secondNumber = random.nextInt(20) + 1;
+        int firstNumber = random.nextInt(50) + 1;
+        int secondNumber = random.nextInt(50) + 1;
 
         int operation = random.nextInt(3);
 
