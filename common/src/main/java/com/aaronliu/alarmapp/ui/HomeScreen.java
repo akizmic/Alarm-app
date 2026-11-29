@@ -1,13 +1,15 @@
 
 package com.aaronliu.alarmapp.ui;
 
+import com.codename1.ui.Dialog;
 import com.codename1.ui.Button;
+import com.codename1.ui.Dialog;
 import com.codename1.ui.Form;
 import com.codename1.ui.Label;
 import com.codename1.ui.layouts.BoxLayout;
 import com.codename1.ui.spinner.TimeSpinner3D;
 import com.codename1.ui.util.UITimer;
-
+import com.aaronliu.alarmapp.alarm.AlarmManager;
 import java.util.Calendar;
 import java.util.Date;
 import java.text.SimpleDateFormat;
@@ -17,6 +19,7 @@ public class HomeScreen extends Form {
     private Label currentTimeLabel;
     private Label selectedAlarmLabel;
     private Label statusLabel;
+    private AlarmManager alarmManager;
 
     private TimeSpinner3D alarmTimePicker;
     private Button toggleAlarmButton;
@@ -29,6 +32,7 @@ public class HomeScreen extends Form {
         currentTimeLabel = new Label();
         selectedAlarmLabel = new Label();
         statusLabel = new Label("Alarm is currently off");
+        alarmManager = new AlarmManager();
 
         // Create a scrolling time picker with one-minute increments.
         alarmTimePicker = new TimeSpinner3D(1);
@@ -61,6 +65,20 @@ public class HomeScreen extends Form {
         new UITimer(() -> {
             updateCurrentTime();
             updateSelectedAlarmTime();
+
+            if (alarmManager.checkAlarm()) {
+                alarmActive = false;
+
+                toggleAlarmButton.setText("Activate Alarm");
+                statusLabel.setText("Alarm triggered!");
+
+            Dialog.show(
+                "Alarm!",
+                "Time to wake up!",
+                "OK",
+                null
+            );
+            }
         }).schedule(1000, true, this);
     }
 
@@ -102,14 +120,25 @@ public class HomeScreen extends Form {
     }
 
     private void toggleAlarm() {
-        alarmActive = !alarmActive;
-
         if (alarmActive) {
+             alarmManager.disableAlarm();
+
+            alarmActive = false;
+            toggleAlarmButton.setText("Activate Alarm");
+         statusLabel.setText("Alarm is currently off");
+
+        } else {
+            int selectedTime =
+                    (Integer) alarmTimePicker.getValue();
+
+            int hour = selectedTime / 60;
+            int minute = selectedTime % 60;
+
+            alarmManager.setAlarm(hour, minute);
+
+            alarmActive = true;
             toggleAlarmButton.setText("Deactivate Alarm");
             statusLabel.setText("Alarm is active");
-        } else {
-            toggleAlarmButton.setText("Activate Alarm");
-            statusLabel.setText("Alarm is currently off");
         }
     }
 }
