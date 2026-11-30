@@ -81,7 +81,7 @@ public class HomeScreen extends Form {
                     alarmSound.stop();
 
                     alarmActive = false;
-
+                    alarmTimePicker.setEnabled(true);
                     toggleAlarmButton.setText("Activate Alarm");
                     statusLabel.setText("Alarm stopped!");
 

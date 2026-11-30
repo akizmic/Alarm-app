@@ -11,9 +11,10 @@ public class PuzzleGenerator {
     private int answer;
 
     public void generatePuzzle() {
-        int firstNumber = random.nextInt(50) + 1;
-        int secondNumber = random.nextInt(50) + 1;
+        int firstNumber = random.nextInt(20) + 1;
+        int secondNumber = random.nextInt(20) + 1;
 
+        // Randomly selects addition, subtraction, or multiplication.
         int operation = random.nextInt(3);
 
         if (operation == 0) {
@@ -21,6 +22,7 @@ public class PuzzleGenerator {
             answer = firstNumber + secondNumber;
 
         } else if (operation == 1) {
+            // Ensure subtraction always produces a nonnegative answer.
             int larger = Math.max(firstNumber, secondNumber);
             int smaller = Math.min(firstNumber, secondNumber);
 
