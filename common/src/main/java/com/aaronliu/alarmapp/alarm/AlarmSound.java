@@ -43,7 +43,7 @@ public class AlarmSound {
 
         looping = true;
 
-        // Start at a low volume.
+        
         // currentVolume = 100;
         alarmMedia.setTime(0);
         alarmMedia.play();
@@ -85,7 +85,6 @@ public class AlarmSound {
             alarmMedia.pause();
             alarmMedia.setTime(0);
         }
-        currentVolume = 50;
     }
 
     public void cleanup() {
