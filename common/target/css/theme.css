@@ -55,20 +55,114 @@ SideCommand {
     font-size: 4mm;
     border-bottom: 2px solid #cccccc;
 }
+/* Entire application form background */
+Form {
+    background-color: #101426;
+    border: none;
+}
 
-/* Dark mode example - uncomment to override styles when the
- * device is in dark mode:
- *
- * @media (prefers-color-scheme: dark) {
- *     SideNavigationPanel {
- *         background: #0f172a;
- *     }
- *     SideCommand {
- *         color: #e2e8f0;
- *         background: #0f172a;
- *         border-bottom: 2px solid #334155;
- *     }
- * }
- */
+/* Content area */
+AppContent {
+    background-color: #101426;
+    border: none;
+}
+
+/* Main application background */
+AppContent {
+    background-color: #101426;
+}
+
+/* Application title */
+AppHeading {
+    color: #FFFFFF;
+    background-color: #101426;
+    font-size: 7mm;
+    font-family: "native:MainLight";
+    padding: 3mm;
+    border: none;
+}
+
+/* Section headings */
+SectionHeading {
+    color: #B8BFD5;
+    background-color: transparent;
+    font-size: 3.5mm;
+    border: none;
+}
+
+/* Current time */
+ClockText {
+    color: #FFFFFF;
+    background-color: transparent;
+    font-size: 6mm;
+    border: none;
+}
+
+/* Selected alarm time */
+AlarmText {
+    color: #9575FF;
+    background-color: transparent;
+    font-size: 4mm;
+    border: none;
+}
+
+/* Alarm status */
+AlarmStatus {
+    color: #B8BFD5;
+    background-color: transparent;
+    font-size: 3.5mm;
+    border: none;
+}
+
+/* Alarm activation button */
+AlarmButton {
+    cn1-derive: Button;
+    color: #FFFFFF;
+    background-color: #7955DC;
+    font-size: 4mm;
+    border-radius: 3mm;
+    padding: 3mm;
+    border: none;
+}
+/* iOS notch and status bar area */
+StatusBar {
+    background-color: #101426;
+}
+
+/* Title area */
+TitleArea {
+    background-color: #101426;
+    border: none;
+}
+
+/* Native title styling */
+Title {
+    background-color: #101426;
+    color: #FFFFFF;
+    border: none;
+}
+AlarmTimePicker {
+    border: 0px solid #FFFFFF;
+    border-radius: 30px;
+
+}
+/* Background and separator lines */
+Spinner3DOverlay {
+    background-color: #101426;
+    color: #343B55;
+    border: 0px solid #FFFFFF;
+}
+
+/* Numbers that aren't selected */
+Spinner3DRow {
+    color: #9299AD;
+    background-color: #101426;
+}
+
+/* Currently selected number */
+Spinner3DRow.selected {
+    color: #FFFFFF;
+    background-color: #252D48;
+}
 
 /* end /Users/aaronliu/Documents/Alarm-app/common/src/main/css/theme.css*/

@@ -2,6 +2,7 @@
 package com.aaronliu.alarmapp.ui;
 import com.aaronliu.alarmapp.alarm.AlarmSound;
 import com.codename1.ui.Button;
+import com.codename1.ui.Component;
 import com.codename1.ui.Form;
 import com.codename1.ui.Label;
 import com.codename1.ui.layouts.BoxLayout;
@@ -27,8 +28,8 @@ public class HomeScreen extends Form {
     private boolean alarmActive = false;
 
     public HomeScreen() {
-        super("Alarm App", BoxLayout.y());
-
+        super("", BoxLayout.y());
+        getContentPane().setUIID("AppContent");
         currentTimeLabel = new Label();
         selectedAlarmLabel = new Label();
         statusLabel = new Label("Alarm is currently off");
@@ -36,6 +37,7 @@ public class HomeScreen extends Form {
         alarmSound = new AlarmSound();
         //Used a TimeSpinner3D since the native picker is only incrementable by 5 minutes
         alarmTimePicker = new TimeSpinner3D(1);
+        alarmTimePicker.setUIID("AlarmTimePicker");
         alarmTimePicker.setMinuteStep(1);
         alarmTimePicker.setShowMeridiem(true);
 
@@ -94,10 +96,30 @@ public class HomeScreen extends Form {
     }
 
     private void buildHomeScreen() {
-        add(new Label("Current Time"));
+        
+        Label appTitle = new Label("Alarm App");
+        appTitle.setUIID("AppHeading");
+        appTitle.setAlignment(Component.CENTER);
+        add(appTitle);
+
+        Label currentHeading = new Label("Current Time");
+        currentHeading.setUIID("SectionHeading");
+
+        currentTimeLabel.setUIID("ClockText");
+
+        Label alarmHeading = new Label("Set Your Alarm");
+        alarmHeading.setUIID("SectionHeading");
+
+        selectedAlarmLabel.setUIID("AlarmText");
+
+        toggleAlarmButton.setUIID("AlarmButton");
+
+        statusLabel.setUIID("AlarmStatus");
+
+        add(currentHeading);
         add(currentTimeLabel);
 
-        add(new Label("Set Your Alarm"));
+        add(alarmHeading);
         add(alarmTimePicker);
 
         add(selectedAlarmLabel);
