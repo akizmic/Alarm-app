@@ -14,6 +14,7 @@ import java.util.Date;
 import java.text.SimpleDateFormat;
 import java.io.IOException;
 
+
 public class HomeScreen extends Form {
 
     private Label currentTimeLabel;
@@ -71,12 +72,6 @@ public class HomeScreen extends Form {
 
                 statusLabel.setText("Alarm is ringing!");
 
-                try {
-                alarmSound.start();
-                } catch (IOException e) {
-                    statusLabel.setText("Could not play alarm sound");
-                    e.printStackTrace();
-                }
                 // Keeps alarm control in HomeScreen rather than making
                 // the PuzzleScreen directly depend on the alarm classes.
                 PuzzleScreen puzzleScreen = new PuzzleScreen(() -> {
@@ -87,8 +82,15 @@ public class HomeScreen extends Form {
                     toggleAlarmButton.setText("Activate Alarm");
                     statusLabel.setText("Alarm stopped!");
 
-                    HomeScreen.this.show();
+                 HomeScreen.this.show();
                 });
+
+                try {
+                    alarmSound.start(puzzleScreen);
+                } catch (IOException e) {
+                    statusLabel.setText("Could not play alarm sound");
+                    e.printStackTrace();
+                }
 
                 puzzleScreen.show();
             }
