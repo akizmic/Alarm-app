@@ -19,11 +19,13 @@ public class PuzzleScreen extends Form {
     private TextField answerField;
     private Button submitButton;
 
+    // Allows HomeScreen to provide the action that 
+    // executes when the user successfully solves the puzzle.
     private Runnable onCorrectAnswer;
 
     public PuzzleScreen(Runnable onCorrectAnswer) {
         super("Solve the Puzzle", BoxLayout.y());
-
+        getContentPane().setUIID("AppContent");
         this.onCorrectAnswer = onCorrectAnswer;
 
         puzzleGenerator = new PuzzleGenerator();

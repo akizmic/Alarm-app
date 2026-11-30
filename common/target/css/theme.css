@@ -164,5 +164,46 @@ Spinner3DRow.selected {
     color: #FFFFFF;
     background-color: #252D48;
 }
+/*Puzzle Screen css*/
+
+/* Puzzle screen background */
+PuzzleScreen {
+    background-color: #101426;
+}
+
+/* Instruction */
+Label {
+    color: #B8BFD5;
+}
+
+/* Puzzle question */
+PuzzleQuestion {
+    color: #FFFFFF;
+    font-size: 8mm;
+}
+
+/* Answer field */
+TextField {
+    background-color: #252D48;
+    color: #FFFFFF;
+    border: 1px solid #444D6B;
+    border-radius: 3mm;
+    font-size: 5mm;
+}
+
+/* Submit button */
+Button {
+    background-color: #7955DC;
+    color: #FFFFFF;
+    border-radius: 4mm;
+    font-size: 4.5mm;
+}
+
+/* Status message */
+PuzzleStatus {
+    color: #B8BFD5;
+    font-size: 4mm;
+}
+
 
 /* end /Users/aaronliu/Documents/Alarm-app/common/src/main/css/theme.css*/
