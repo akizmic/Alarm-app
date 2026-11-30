@@ -2,7 +2,6 @@
 package com.aaronliu.alarmapp.ui;
 import com.aaronliu.alarmapp.alarm.AlarmSound;
 import com.codename1.ui.Button;
-import com.codename1.ui.Dialog;
 import com.codename1.ui.Form;
 import com.codename1.ui.Label;
 import com.codename1.ui.layouts.BoxLayout;
@@ -13,7 +12,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.text.SimpleDateFormat;
 import java.io.IOException;
-import com.aaronliu.alarmapp.ui.PuzzleScreen;
 
 public class HomeScreen extends Form {
 
@@ -36,8 +34,7 @@ public class HomeScreen extends Form {
         statusLabel = new Label("Alarm is currently off");
         alarmManager = new AlarmManager();
         alarmSound = new AlarmSound();
-
-        // Create a scrolling time picker with one-minute increments.
+        //Used a TimeSpinner3D since the native picker is only incrementable by 5 minutes
         alarmTimePicker = new TimeSpinner3D(1);
         alarmTimePicker.setMinuteStep(1);
         alarmTimePicker.setShowMeridiem(true);
@@ -64,7 +61,6 @@ public class HomeScreen extends Form {
         toggleAlarmButton.addActionListener(event ->
                 toggleAlarm());
 
-        // Refresh displayed times while the screen is active.
         new UITimer(() -> {
             updateCurrentTime();
             updateSelectedAlarmTime();
@@ -79,7 +75,8 @@ public class HomeScreen extends Form {
                     statusLabel.setText("Could not play alarm sound");
                     e.printStackTrace();
                 }
-
+                // Keeps alarm control in HomeScreen rather than making
+                // the PuzzleScreen directly depend on the alarm classes.
                 PuzzleScreen puzzleScreen = new PuzzleScreen(() -> {
                     alarmSound.stop();
 
