@@ -71,9 +71,10 @@ Build and launch the application in the Codename One simulator:
           - Alarm puzzle
           - Alarm time checker
 
-- [ ] **Planned V2** - Additional puzzles
-                   - Fitbit Alarm Integration 
-                   - Gradual volume increase
+ **Planned V2** 
+- [ ]  Additional puzzles
+- [ ]  Fitbit Alarm Integration
+- [x]   Gradual volume increase
 <img width="638" height="642" alt="image" src="https://github.com/user-attachments/assets/9ad696e7-92e0-4fb1-9788-22b2ccd056c1" />
 
 
