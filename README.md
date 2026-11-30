@@ -16,8 +16,8 @@ I hope building an interactive alarm will help me actually wake up from my alarm
 6. User solves the puzzle
 7. checks to see if the puzzle was solved correctly
 8. turns off the alarm
-   
-<img width="427" height="493" alt="image" src="https://github.com/user-attachments/assets/29da974d-488b-4e7c-ba2d-4976b8664c6d" />
+
+<img width="1999" height="1438" alt="image" src="https://github.com/user-attachments/assets/56314e66-13f0-4014-9f3f-f0a305ee0711" />
 
 
 
