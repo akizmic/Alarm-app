@@ -24,32 +24,50 @@ I hope building an interactive alarm will help me actually wake up from my alarm
 ## Tech Stack
 
 - **Languages** : java
-- **Libraries:** java.util.Random, java.util.Timer, java.util.Calendar
+- **Libraries:** Java standard libraries (java.util.Random, java.util.Calendar, java.text.SimpleDateFormat) and Codename One UI and Media APIs.
 - **Framework:** Codename One
-- *External tools:** Fitbit API, Codename One, JSON
+- *External tools:** Apache Maven
 
 ## Setup
 
-Step-by-step: how does someone who just cloned your repo get it
-running?
+**Requirements**
+- Java JDK
+- Git
+- Maven (or the included Maven wrapper)
 
-```bash
-git clone https://github.com/you/your-project
-cd your-project
-./install.sh   # or whatever
+Clone the repository:
+```
+git clone <https://github.com/akizmic/Alarm-app.git>
+cd Alarm-app
+```
+Build and launch the application in the Codename One simulator:
+```
+./run.sh simulator
 ```
 
 ## Usage
-
-How to actually run the thing, with examples.
+**Launch the application:**
 
 ```bash
-./backup.sh ~/Documents
+./run.sh simulator
 ```
+**Once the application launches:**
+
+1. View the current time on the Home Screen.
+
+2. Select your desired alarm time.
+
+3. Press Activate Alarm.
+
+4. Wait for the scheduled alarm.
+
+5. Solve the generated math puzzle to stop the alarm.
+
+6. Return to the home screen and configure another alarm.
 
 ## Roadmap
 
-- [ ] **MVP** - Alarm loop 
+- [x] **MVP** - Alarm loop 
           - Alarm puzzle
           - Alarm time checker
 
