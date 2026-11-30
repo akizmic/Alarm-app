@@ -136,6 +136,7 @@ public class HomeScreen extends Form {
             alarmSound.stop();
 
             alarmActive = false;
+            alarmTimePicker.setEnabled(true);
             toggleAlarmButton.setText("Activate Alarm");
             statusLabel.setText("Alarm is currently off");
 
@@ -149,6 +150,8 @@ public class HomeScreen extends Form {
             alarmManager.setAlarm(hour, minute);
 
             alarmActive = true;
+            alarmTimePicker.setEnabled(false);
+
             toggleAlarmButton.setText("Deactivate Alarm");
             statusLabel.setText("Alarm is active");
         }
