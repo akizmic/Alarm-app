@@ -44,13 +44,13 @@ public class AlarmSound {
         looping = true;
 
         
-        // currentVolume = 100;
-        alarmMedia.setTime(0);
-        alarmMedia.play();
-
+        
         // Start at 50% volume.
         currentVolume = 50;
         alarmMedia.setVolume(currentVolume);
+
+        alarmMedia.setTime(0);
+        alarmMedia.play();
 
         // Increase volume every second.
         volumeTimer = new UITimer(() -> increaseVolume());
