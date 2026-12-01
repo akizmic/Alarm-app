@@ -27,6 +27,9 @@ I hope building an interactive alarm will help me actually wake up from my alarm
 - **Libraries:** Java standard libraries (java.util.Random, java.util.Calendar, java.text.SimpleDateFormat) and Codename One UI and Media APIs.
 - **Framework:** Codename One
 - *External tools:** Apache Maven
+  
+## Demo
+https://www.youtube.com/watch?v=zHn9Hj4_tY0
 
 ## Setup
 
