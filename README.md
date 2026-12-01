@@ -40,7 +40,7 @@ https://www.youtube.com/watch?v=zHn9Hj4_tY0
 
 Clone the repository:
 ```
-git clone <https://github.com/akizmic/Alarm-app.git>
+git clone https://github.com/akizmic/Alarm-app.git
 cd Alarm-app
 ```
 Build and launch the application in the Codename One simulator:
