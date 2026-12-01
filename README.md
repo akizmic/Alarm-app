@@ -48,6 +48,8 @@ Build and launch the application in the Codename One simulator:
 ./run.sh simulator
 ```
 
+https://github.com/user-attachments/assets/588b49e4-e1bc-4d5a-8783-de43970c483b
+
 ## Usage
 **Launch the application:**
 
